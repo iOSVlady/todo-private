@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "todo-private",
+  "name": "Private Todo",
+  "version": "1.8.6",
+  "description": "Private to-do list and kanban board. Based on Todo Kanso by 0xskars (MIT). No network, data stays on this computer.",
+  "icon": "images/icon.png",
+  "author": {
+    "name": "0xskars"
+  },
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "todo-private",
+        "title": "Private Todo",
+        "icon": {
+          "path": "M2.5 18.2 A9.5 3.8 0 1 0 21.5 18.2 A9.5 3.8 0 1 0 2.5 18.2 Z M5.4 10.4 A6.3 2.9 0 1 0 18 10.4 A6.3 2.9 0 1 0 5.4 10.4 Z M8.7 4.6 A3.6 2.1 0 1 0 15.9 4.6 A3.6 2.1 0 1 0 8.7 4.6 Z",
+          "mode": "fill"
+        },
+        "entry": "src/ui/panel.html"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "board",
+        "title": "To-dos board",
+        "extensions": [
+          ".todos"
+        ],
+        "filenames": [
+          "To-dos"
+        ],
+        "entry": "src/ui/board.html"
+      }
+    ],
+    "newFiles": [
+      {
+        "id": "board",
+        "title": "Open To-dos board",
+        "extension": ".todos"
+      }
+    ],
+    "commands": [
+      {
+        "id": "kanso.toggleSidebar",
+        "title": "Private Todo: Toggle sidebar",
+        "action": "sidebar.right.toggle"
+      },
+      {
+        "id": "kanso.refresh",
+        "title": "Private Todo: Reload to-dos from connected folders"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "open-count",
+        "text": "To-dos",
+        "icon": "check",
+        "tooltip": "Open to-dos",
+        "command": "kanso.toggleSidebar"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "notes.enabled",
+        "title": "Notes pane",
+        "description": "Show temporary notes and .md files under the to-dos in the sidebar.",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "history:read"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "terminal:send"
+    }
+  ]
+}

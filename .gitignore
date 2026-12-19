@@ -1,0 +1,4 @@
+node_modules/
+.orca/
+pid
+src/ui/avatars/me.jpg

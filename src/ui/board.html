@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-appearance="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body class="mode-board">
+    <main class="app">
+      <header id="head" class="head"></header>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <div class="board-bar">
+        <button id="new-todo" class="new-todo" type="button" title="New to-do (N)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>New to-do<kbd class="hint">N</kbd></button>
+        <label id="search-row" class="search" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+          <input id="search" type="search" autocomplete="off" placeholder="Search to-dos" aria-label="Search" />
+        </label>
+        <div id="tabs" class="tabs" role="tablist" aria-label="Show" hidden></div>
+        <div id="priority-menu" class="priority-menu"></div>
+      </div>
+
+      <p id="filter-note" class="filter-note" hidden></p>
+      <section id="list-view" class="tab-list" hidden>
+        <div id="list" class="list"></div>
+        <footer id="foot" class="foot" hidden></footer>
+      </section>
+      <div id="board" class="board"></div>
+    </main>
+    <div id="scrim" class="scrim" data-action="close" hidden></div>
+    <aside id="details-view" class="details drawer" aria-label="To-do details" hidden></aside>
+    <script type="module" src="./board.ts"></script>
+  </body>
+</html>

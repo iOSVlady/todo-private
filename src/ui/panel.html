@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-appearance="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body class="mode-panel">
+    <div id="top" class="split-top">
+      <main class="app">
+        <header id="head" class="head"></header>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <section id="list-view">
+          <button id="new-todo" class="new-todo" type="button" title="New to-do (N)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>New to-do<kbd class="hint">N</kbd></button>
+
+          <label id="search-row" class="search" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+            <input id="search" type="search" autocomplete="off" placeholder="Search to-dos" aria-label="Search" />
+          </label>
+
+          <div class="toolbar">
+            <div id="tabs" class="tabs" role="tablist" aria-label="Show"></div>
+            <div id="priority-menu" class="priority-menu"></div>
+          </div>
+
+          <p id="filter-note" class="filter-note" hidden></p>
+          <div id="list" class="list"></div>
+          <div id="board" class="board" hidden></div>
+          <footer id="foot" class="foot" hidden></footer>
+        </section>
+
+        <section id="details-view" class="details" hidden></section>
+      </main>
+    </div>
+    <div id="notes-divider" class="notes-divider" role="separator" aria-orientation="horizontal" aria-label="Resize notes" tabindex="0" hidden></div>
+    <section id="notes" class="notes" aria-label="Notes" hidden>
+      <header id="notes-head" class="notes-head"></header>
+      <div id="notes-body" class="notes-body" tabindex="-1"></div>
+      <div id="notes-undo" class="notes-undo" role="status" hidden></div>
+      <input id="notes-file" type="file" accept=".md,.markdown,text/markdown" multiple hidden />
+    </section>
+    <script type="module" src="./panel.ts"></script>
+  </body>
+</html>
